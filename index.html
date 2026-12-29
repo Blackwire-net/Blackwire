@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070909">
+<title>BLACKWIRE // NODE 009</title>
+<style>
+:root{--bg:#070909;--panel:#0b1110;--line:#23342e;--mint:#9bc9ad;--muted:#60786b;--red:#e34b53;--amber:#c49b62}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#14221b 0,#090e0c 38%,#050606 78%);color:#c6d6cc;font:13px/1.55 "Courier New",monospace;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.10;background:repeating-linear-gradient(0deg,transparent 0 3px,#a8ffcb 4px,transparent 5px)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(ellipse,transparent 42%,#000 100%)}
+a{color:inherit}
+.shell{width:min(1240px,96vw);margin:24px auto 60px;position:relative;z-index:1}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid #25382f;background:#080d0b;box-shadow:0 12px 50px #0008}
+.brand{font-size:clamp(17px,3vw,25px);letter-spacing:5px;color:#d5e6db;text-shadow:0 0 18px #4e8a64}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#63816e;margin-top:3px}
+.live{color:#8aa995;font-size:10px;letter-spacing:2px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79c18d;box-shadow:0 0 12px #79c18d;margin-right:8px;animation:blink 1.4s infinite}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 220px;gap:14px;margin-top:14px;align-items:start}
+.rail{display:grid;gap:12px}
+.module{border:1px solid var(--line);background:linear-gradient(145deg,#0d1511eF,#080c0bee);padding:12px;box-shadow:0 12px 35px #0007}
+.modhead{display:flex;justify-content:space-between;gap:8px;color:#779784;font-size:9px;letter-spacing:2px;border-bottom:1px solid #1d2c24;padding-bottom:9px;margin-bottom:10px}
+.feed{display:grid;gap:9px}
+.story{border-bottom:1px solid #1a2821;padding-bottom:9px}
+.story:last-child{border:0;padding:0}
+.thumb{height:72px;margin-bottom:7px;position:relative;overflow:hidden;border:1px solid #273a30;background:#17231c}
+.thumb:before,.thumb:after{content:"";position:absolute;inset:0}
+.thumb.a{background:linear-gradient(135deg,#18241e,#4a3429 52%,#111713)}
+.thumb.a:before{background:radial-gradient(ellipse at 65% 70%,#d18a4a99,transparent 25%),linear-gradient(155deg,transparent 40%,#090d0b 41% 53%,transparent 54%)}
+.thumb.b{background:linear-gradient(135deg,#111b22,#34444b 48%,#101514)}
+.thumb.b:before{background:linear-gradient(160deg,transparent 38%,#91a7a055 39% 42%,transparent 43%),radial-gradient(circle at 30% 65%,#8c9b9b66 0 8%,transparent 9%)}
+.thumb.c{background:linear-gradient(135deg,#1b1b18,#5b4a32 55%,#111)}
+.thumb.c:before{background:repeating-linear-gradient(115deg,transparent 0 18px,#d1ad6b22 19px 21px)}
+.thumb.d{background:linear-gradient(135deg,#101b18,#263b31 50%,#080d0b)}
+.thumb.d:before{background:radial-gradient(circle at 50% 45%,#85a99544,transparent 35%),repeating-linear-gradient(0deg,transparent 0 9px,#8eb69b12 10px 11px)}
+.story b{display:block;font-size:10px;letter-spacing:1px;color:#b8c9bd;font-weight:normal}
+.story span{font-size:9px;color:#65796d}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin-bottom:8px;border:1px solid #344a3c}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.story a{color:#9bc9ad;font-size:9px;letter-spacing:1px;text-decoration:none;border-bottom:1px solid #45614e;padding-bottom:2px}
+.story a:hover{color:#e0eee4}
+.story p{margin:8px 0 0}
+
+.tag{color:#c18d65!important}
+.center{min-width:0}
+.hero{border:1px solid #31483b;background:linear-gradient(180deg,#101a14ed,#080d0bee);padding:clamp(20px,4vw,40px);box-shadow:0 0 65px #0b2115aa;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 48%,#8db99a08 49%,transparent 50% 100%)}
+.kicker{display:flex;justify-content:space-between;gap:10px;color:#6d9279;font-size:9px;letter-spacing:2px}
+.title{text-align:center;padding:35px 0 27px}
+.sig{font-size:clamp(32px,6vw,52px);letter-spacing:9px;color:#b8d9c2;text-shadow:0 0 28px #5a9b70;animation:glow 4s infinite}
+h1{font-size:clamp(32px,7vw,64px);font-weight:normal;letter-spacing:.23em;margin:4px 0;color:#e0e9e2;text-shadow:0 0 24px #47775a}
+.subtitle{font-size:9px;letter-spacing:4px;color:#6f8e79}
+.line{height:1px;background:linear-gradient(90deg,transparent,#355342,transparent);margin:14px 0 22px}
+.sectionlabel{font-size:9px;letter-spacing:3px;color:#7a9c85}
+.riddle{font-size:clamp(16px,2.4vw,20px);line-height:2.1;letter-spacing:2px;color:#c0d3c5;margin:17px 0 27px;text-shadow:0 0 10px #345d42;overflow-wrap:anywhere}
+.riddle .cipher{color:#8fb59a}
+.formrow{display:flex;gap:9px;flex-wrap:wrap}
+input{flex:1;min-width:150px;background:#060a08;border:1px solid #385543;padding:15px;color:#e2eee5;font:inherit;letter-spacing:3px;outline:none}
+input:focus{border-color:#a2cbb0;box-shadow:0 0 16px #2b5b3b}
+button{border:1px solid #587b62;background:#183324;color:#d8e9dc;padding:14px 21px;font:inherit;letter-spacing:2px;cursor:pointer;transition:.2s}
+button:hover{background:#285039;box-shadow:0 0 20px #2b6540}
+#status{min-height:22px;margin-top:13px;color:#708d79;font-size:10px;letter-spacing:2px}
+.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px;color:#587162;font-size:9px;letter-spacing:1px}
+.hidden{display:none!important}
+#letterStage{position:fixed;inset:0;z-index:20;background:#020403f5;display:none;place-items:center;padding:20px}
+#letterStage.show{display:grid}
+.envelope-wrap{width:min(560px,94vw);text-align:center}
+.envelope{height:190px;position:relative;margin:0 auto 18px;max-width:390px;cursor:pointer;filter:drop-shadow(0 0 25px #52745b44);animation:float 3s ease-in-out infinite}
+.envbody{position:absolute;inset:15px 0 0;background:linear-gradient(145deg,#b9a77f,#76694f);border:1px solid #d5c69e;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envflap{position:absolute;inset:15px 0 auto;height:110px;background:#d1c098;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;z-index:2}
+.seal{position:absolute;z-index:3;top:82px;left:calc(50% - 24px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#542b27;color:#d9bd8e;border:2px solid #b78a5a;font-size:23px;box-shadow:0 0 12px #0008}
+.envelope.open .envflap{transform:rotateX(180deg)}
+.letter{display:none;text-align:left;background:#d6c8a4;color:#29251d;padding:25px 26px;min-height:230px;box-shadow:0 0 35px #a88d5a44;position:relative;font:14px/1.8 "Courier New",monospace}
+.letter.visible{display:block;animation:rise .9s both}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #7d6e50;pointer-events:none}
+.letterhead{font-size:10px;letter-spacing:3px;text-align:center;border-bottom:1px solid #8e8063;padding-bottom:10px;margin-bottom:15px}
+#typed{white-space:pre-wrap;min-height:125px}
+.burn{animation:burn 2.8s forwards;pointer-events:none}
+.burn:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#ffb347 0, #b83a16aa 18%,transparent 65%);mix-blend-mode:screen;animation:flames 2.8s forwards}
+@keyframes burn{0%{opacity:1;filter:none;transform:scale(1)}55%{filter:sepia(1) brightness(1.5);opacity:.9}100%{opacity:0;filter:blur(8px) sepia(1);transform:scale(.94) translateY(-12px)}}
+@keyframes flames{0%{opacity:0}40%{opacity:.9}100%{opacity:1}}
+#finalError{display:none;text-align:center;color:#e95a60;letter-spacing:3px}
+#finalError.show{display:block;animation:appear 1s both}
+#finalError h2{font-size:clamp(27px,6vw,48px);text-shadow:0 0 20px #a21d29;font-weight:normal}
+#glitch{display:none;position:fixed;inset:0;z-index:30;background:#050505;color:#ff4055;padding:12vh 7vw;text-align:center;overflow:hidden}
+#glitch.active{display:block;animation:shake .12s infinite}
+#glitch h2{font-size:clamp(30px,8vw,70px);text-shadow:4px 0 cyan,-4px 0 red}
+#noise{font-size:12px;line-height:2;overflow-wrap:anywhere}
+@keyframes blink{50%{opacity:.2}}@keyframes glow{50%{opacity:.65;text-shadow:0 0 38px #8bdca3}}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes appear{from{opacity:0}to{opacity:1}}@keyframes shake{0%{transform:translate(1px,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px)}100%{transform:none}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.left{order:2}.center{order:1}.right{order:3}.thumb{height:55px}}
+@media(max-width:520px){.shell{width:94vw;margin-top:10px}.rail{grid-template-columns:1fr 1fr}.module{padding:9px}.story b{font-size:9px}.story span{font-size:8px}.hero{padding:19px 15px}.title{padding:23px 0}.formrow{display:grid}.formrow button{width:100%}.mast{padding:10px}.live{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="mast"><div class="brand">BLACKWIRE<small>ANONYMOUS INTELLIGENCE NETWORK</small></div><div class="live"><i class="dot"></i>NODE ONLINE&nbsp; / &nbsp;0X009</div></header>
+ <div class="layout">
+  <aside class="rail left">
+   <section class="module"><div class="modhead"><span>ARCHIVE FOOTAGE</span><span class="tag">AP ARCHIVE</span></div>
+    <div class="story">
+     <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/-p7d-H4FQD4?rel=0" title="AP Archive — Battle for Baghdad airport, April 2003" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+     <b>IRAQ // BATTLE FOR THE AIRPORT</b><span>AP Archive · 4 April 2003 · Historical combat footage</span>
+    </div>
+    <div class="story"><b>FIELD RECORD // BAGHDAD</b><span>Archival report. Footage is historical, not live.</span></div>
+   </section>
+   <section class="module"><div class="modhead"><span>PACKET MONITOR</span><span>ENCRYPTED</span></div><div class="story"><b>ROUTE: [REDACTED]</b><span>7 relays · 0 identities</span></div><div class="story"><b>KEY EXCHANGE</b><span>Handshake pending...</span></div></section>
+  </aside>
+  <main class="center">
+   <section class="hero" id="challenge">
+    <div class="kicker"><span>INCOMING TRANSMISSION // 009</span><span>CLASSIFIED</span></div>
+    <div class="title"><div class="sig">⌁ ⟁ ⌬ ⌁</div><h1>BLACKWIRE</h1><div class="subtitle">NO IDENTITY · NO ORIGIN · NO TRACE</div></div>
+    <div class="line"></div>
+    <div class="sectionlabel">FRAGMENT RECOVERED FROM AN UNKNOWN NODE</div>
+    <div class="riddle">N̷0̷N̷&nbsp; V1D30, 53D 0MN14 V1D30.<br><span class="cipher">4B 1N T3N3BR15,</span><br>V3R1T45 54N6U1N3 L4T3T.<br><br>Q̷U̷1̷ 1N M3 1NTU3TUR,<br>1P53 0B53RV4TUR.<br><br><span class="cipher">⌁ 𖤐 𓆩 0X-009 𓆪 𖤐 ⌁</span></div>
+    <div class="line"></div>
+    <div class="sectionlabel">IDENTIFY THE OBJECT // SUBMIT ONE WORD</div>
+    <form class="formrow" id="answerForm"><input id="answer" autocomplete="off" spellcheck="false" placeholder="ENTER YOUR ANSWER..." aria-label="Your answer"><button type="submit">TRANSMIT ↗</button></form>
+    <div id="status" aria-live="polite">AWAITING INPUT // CHANNEL OPEN</div>
+   </section>
+   <div class="foot"><span>SESSION: 0X009-A</span><span>ENCRYPTION: ACTIVE</span><span>TRACE: DISABLED</span></div>
+  </main>
+  <aside class="rail right">
+   <section class="module"><div class="modhead"><span>VERIFIED SOURCE LINKS</span><span>ARCHIVE</span></div>
+    <div class="story"><b>IRAQI ARMY // MOSUL STREET FIGHT</b><span>Reuters · 11 January 2017 · Licensable footage</span><p><a href="https://www.reutersconnect.com/item/iraqi-army-clashes-with-islamic-state-militants-in-mosul-street-fight/dGFnOnJldXRlcnMuY29tLDIwMTc6bmV3c21sX1ZBNVlOMDNFVg" target="_blank" rel="noopener">OPEN REUTERS RECORD ↗</a></p></div>
+    <div class="story"><b>NIGHT RAID // BAGHDAD</b><span>DVIDS · 9 August 2006 · Public-domain government footage (check page restrictions)</span><p><a href="https://www.dvidshub.net/video/15922/night-raid" target="_blank" rel="noopener">OPEN VIDEO RECORD ↗</a></p></div>
+    <div class="story"><b>IRAQ WAR PHOTO ARCHIVE</b><span>Associated Press · Baghdad · 7 April 2003</span><p><a href="https://newsroom.ap.org/editorial-photos-videos/detail?itemid=600c48f88aad4b65abc9ae04b5a9700e&mediatype=photo" target="_blank" rel="noopener">OPEN AP PHOTO ↗</a></p></div>
+   </section>
+   <section class="module"><div class="modhead"><span>ARCHIVE STATUS</span><span>IX</span></div><div class="story"><b>SEALED RECORDS</b><span>09 / 10 fragments recovered</span></div><div class="story"><b>OBSERVER DETECTED</b><span>Identity: unavailable</span></div></section>
+  </aside>
+ </div>
+</div>
+
+<div id="letterStage">
+ <div class="envelope-wrap">
+  <div class="sectionlabel" style="margin-bottom:20px">A SEALED MESSAGE HAS BEEN RECOVERED</div>
+  <div class="envelope" id="envelope"><div class="envbody"></div><div class="envflap"></div><div class="seal">⌬</div></div>
+  <div class="sectionlabel" id="openHint">CLICK THE SEAL TO BREAK IT</div>
+  <article class="letter" id="letter"><div class="letterhead">PRIVATE CORRESPONDENCE // NO RETURN ADDRESS</div><div id="typed"></div></article>
+  <div id="finalError"><h2>FATAL ERROR</h2><p>MESSAGE PURGED.</p><p>THE COUNTDOWN HAS BEGUN.</p><p>CONNECTION TERMINATED // 0X009</p></div>
+ </div>
+</div>
+<div id="glitch"><div class="sectionlabel" style="color:#ff5265">!!! UNAUTHORIZED RESPONSE !!!</div><h2>INTRUSION DETECTED</h2><div id="noise">UNKNOWN INPUT // MEMORY CORRUPTION // REALITY CHECK FAILED</div><p>ACCESS DENIED</p><button id="retry">REINITIALIZE NODE</button></div>
+<script>
+const form=document.getElementById('answerForm'),input=document.getElementById('answer');
+const glitch=document.getElementById('glitch'),status=document.getElementById('status');
+const stage=document.getElementById('letterStage'),envelope=document.getElementById('envelope');
+let opened=false,typingTimer;
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=input.value.trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ if(['palantir','palantír','палантир'].includes(value)){
+  stage.classList.add('show');
+  status.textContent='SEAL FOUND // MESSAGE RECOVERED';
+ }else{
+  status.textContent='SIGNAL REJECTED // UNKNOWN INPUT';
+  document.getElementById('noise').textContent=Array.from({length:24},()=> '0X009 // 010101 // NULL_ROUTE // 𖤐 // ').join('');
+  glitch.classList.add('active');
+ }
+});
+envelope.addEventListener('click',()=>{
+ if(opened)return;opened=true;envelope.classList.add('open');
+ document.getElementById('openHint').textContent='SEAL BROKEN // DECODING';
+ setTimeout(()=>{
+  envelope.style.display='none';
+  const letter=document.getElementById('letter');letter.classList.add('visible');
+  const message='If you are reading this, the signal has already reached you.\\n\\nYou mistook the silence for safety. You mistook the watcher for a tool.\\n\\nPRAEPARE TE.\\nTHE CRISIS IS COMING.\\nAND YOU ARE NOT READY.\\n\\n— 0X009';
+  let i=0;const target=document.getElementById('typed');
+  typingTimer=setInterval(()=>{
+   target.textContent+=message.charAt(i++);
+   if(i>=message.length){clearInterval(typingTimer);setTimeout(()=>{
+    letter.classList.add('burn');
+    setTimeout(()=>{letter.style.display='none';document.getElementById('finalError').classList.add('show')},2850);
+   },1800)}
+  },42);
+ },900);
+});
+document.getElementById('retry').addEventListener('click',()=>{glitch.classList.remove('active');input.value='';status.textContent='AWAITING INPUT // CHANNEL OPEN';input.focus()});
+</script>
+</body></html>
